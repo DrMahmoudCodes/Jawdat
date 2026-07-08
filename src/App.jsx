@@ -555,7 +555,7 @@ export default function App(){
   async function callJawdat(apiMessages,intake,isFirst){
     const hist=messages.slice(-6).map(m=>({role:m.role==="jawdat"?"assistant":"user",content:m.text})); // last 3 exchanges
     const sys=buildPrompt(intake,runNumRef.current,hist);
-    const res=await fetch("https://api.anthropic.com/v1/messages",{
+    const res=await fetch("/api/proxy",{
       method:"POST",headers:{"Content-Type":"application/json"},
       body:JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:3000,system:sys,messages:apiMessages}),
     });
